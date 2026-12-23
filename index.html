@@ -335,7 +335,7 @@ ${p?`<path class="fire" d="M${f(x)} ${f(Y-h-w*3.2)}q${f(w*1.1)} ${f(w*1.25)} 0 $
 <text x="${f(x)}" y="${f(Y+38)}" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">${D>15&&!wide&&i%2?'':i+1}</text></g>`}
 /* сосны на переднем плане */
 const pine=(x,k,m)=>`<g transform="translate(${f(x)} ${H+6}) scale(${m*k} ${k})"><path d="M-8 0Q4-40-6-74T14-140l7 3Q8-104 10-76T12 0ZM0-80Q24-92 48-92l2 5Q26-84 4-68ZM2-50Q-18-66-40-68l-1 5Q-20-54 2-40Z" fill="#2a2a22"/>${[[16,-146,46],[52,-98,38],[-40,-74,34]].map(a=>`<path d="M${a[0]-a[2]} ${a[1]+8}q4-16 20-15q8-14 ${a[2]-20}-13q18-3 ${a[2]-18} 13q17 0 19 15q-${a[2]} 10-${a[2]*2} 0Z" fill="#075049"/><path d="M${a[0]-a[2]+9} ${a[1]}q8-10 20-9q10-12 ${a[2]-24}-10" fill="none" stroke="#46b28e" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>`;
-o+=pine(wide?64:16,wide?.6:.36,1)+pine(W-(wide?70:14),wide?.68:.32,-1);s.innerHTML=o;
+o+=pine(wide?30:16,.36,1)+pine(W-(wide?34:14),wide?.38:.32,-1);s.innerHTML=o;
 const L=left(),T=today(),pl=(n,a)=>a[n%10===1&&n%100!==11?0:n%10>1&&n%10<5&&(n%100<12||n%100>14)?1:2],du=dueW().length;
 $('#left').innerHTML=L>0?`${L}<small>${pl(L,['день','дня','дней'])}</small>`:L?'<small>дата прошла</small>':'<small>экзамен сегодня</small>';
 $('#sum').textContent=P.log[dn()]?'План на сегодня выполнен.':`Сегодня: ${Math.max(0,T.q-T.n)} новых, ${du} на повторение.`;$('#cta').textContent=P.log[dn()]?'Сложные слова':T.n||T.test?'Продолжить':'Начать день'};
@@ -343,7 +343,7 @@ $('#sum').textContent=P.log[dn()]?'План на сегодня выполнен
 /* ---------- ЭКРАНЫ ---------- */
 const V={
 home(){const T=today(),L=left(),l=planPool(),D=fromISO(P.date)-P.start,due=dueW().length,fr=fresh().length,known=l.filter(w=>box(w)>1).length,last=L<=3;
-const step=(ok,h,t,b)=>`<div class="step${ok?' done':''}"><span lang="zh">${{'По':'温','Но':'新','Пр':'考','Пе':h[5]==='н'?'眠':'试','Ру':'写'}[h.slice(0,2)]||'学'}</span><div><b>${h}</b><small>${t}</small></div>${b}</div>`;
+const step=(ok,h,t,b)=>`<div class="step${ok?' done':''}"><span lang="zh">${{'По':'温','Но':'新','Пр':'考','Пе':h.startsWith('Перед')?'眠':'试','Ру':'写'}[h.slice(0,2)]||'学'}</span><div><b>${h}</b><small>${t}</small></div>${b}</div>`;
 const steps=L<=0?`<p class="note">${L?'Дата экзамена прошла. Укажи новую, и план пересчитается.':'Экзамен сегодня. Новое не учи: просмотри сложные слова и иди.'}</p>`:
 step(!due,'Повтори вчерашнее и старое',due?`Слов к повторению: ${due}. Сначала вспомни, потом открывай.`:'На сегодня всё повторено.',due?'<button class="main" data-a="deck" data-v="due">Повторить</button>':'')+
 (T.q?step(T.n>=T.q,'Новые слова',`${Math.min(T.n,T.q)} из ${T.q}. Блоками по 15, между блоками перерыв 5 минут.`,T.n<T.q?'<button class="main" data-a="deck" data-v="new">Учить</button>':''):fr?step(false,'Новых слов по плану нет',`Не открыто: ${fr}. За три дня до экзамена важнее закрепить старое.`,''):'')+
